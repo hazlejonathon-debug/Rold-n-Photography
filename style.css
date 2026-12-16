@@ -1932,3 +1932,190 @@ main {
     }
 
 }
+/* ==================================================
+   14. REUSABLE SECTION COMPONENTS
+   ================================================== */
+
+.section-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 1.25rem;
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    line-height: 1.6;
+    text-transform: uppercase;
+
+    color: var(--color-gold);
+}
+
+
+/* ==================================================
+   14.1 REUSABLE SECTION DIVIDER
+   ================================================== */
+
+.section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-block: 1.75rem;
+}
+
+.section-divider > span:not(.section-divider-diamond) {
+    display: block;
+
+    width: 60px;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-gold)
+    );
+}
+
+.section-divider > span:last-child {
+    transform: rotate(180deg);
+}
+
+.section-divider-diamond {
+    display: block;
+
+    width: 7px;
+    height: 7px;
+
+    background-color: var(--color-gold);
+
+    transform: rotate(45deg);
+}
+
+
+/* ==================================================
+   15. FEATURED PHOTOGRAPHY SHOWCASE
+   ================================================== */
+
+.featured-section {
+    position: relative;
+
+    padding-block: clamp(5rem, 8vw, 8rem);
+
+    background-color: var(--color-black);
+
+    border-top: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+.featured-container {
+    position: relative;
+}
+
+
+/* ==================================================
+   15.1 FEATURED SECTION HEADING
+   ================================================== */
+
+.featured-heading {
+    width: 100%;
+    max-width: 900px;
+
+    margin-inline: auto;
+    margin-bottom: 4rem;
+
+    text-align: center;
+}
+
+.featured-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+
+    color: var(--color-white);
+
+    text-wrap: balance;
+}
+
+.featured-title > span {
+    font-style: italic;
+
+    color: var(--color-gold);
+}
+
+
+/* ==================================================
+   15.2 FEATURED SECTION DESCRIPTION
+   ================================================== */
+
+.featured-description {
+    max-width: 650px;
+
+    margin-inline: auto;
+
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.025em;
+
+    color: var(--color-light-gray);
+
+    text-wrap: pretty;
+}
+
+
+/* ==================================================
+   15.3 FEATURED HEADING RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .featured-section {
+        padding-block: 4rem;
+    }
+
+    .featured-heading {
+        margin-bottom: 3rem;
+    }
+
+    .featured-title {
+        font-size: clamp(2.25rem, 6vw, 3.5rem);
+    }
+
+    .section-eyebrow {
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+    }
+
+    .section-divider {
+        margin-block: 1.5rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .featured-section {
+        padding-block: 3.5rem;
+    }
+
+    .featured-heading {
+        margin-bottom: 2.5rem;
+    }
+
+    .featured-title {
+        font-size: clamp(2rem, 8vw, 2.75rem);
+    }
+
+    .featured-description {
+        font-size: 0.85rem;
+    }
+
+    .section-divider > span:not(.section-divider-diamond) {
+        width: 40px;
+    }
+
+}
