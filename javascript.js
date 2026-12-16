@@ -268,7 +268,167 @@ function validateFoundation() {
 
 }
 
+/* ==================================================
+   9.1 MOBILE NAVIGATION CONTROLLER
+   ================================================== */
 
+const MobileNavigation = {
+
+    toggle: null,
+    navigation: null,
+    breakpoint: window.matchMedia('(max-width: 1024px)'),
+
+    initialize() {
+
+        this.toggle = document.getElementById(
+            'mobile-menu-toggle'
+        );
+
+        this.navigation = document.getElementById(
+            'primary-navigation'
+        );
+
+        if (!this.toggle || !this.navigation) {
+
+            Logger.warn('Mobile navigation elements not found.');
+            return;
+
+        }
+
+        this.close();
+
+        this.registerEvents();
+
+        Logger.success('Mobile navigation initialized.');
+
+    },
+
+    open() {
+
+        if (!this.breakpoint.matches) return;
+
+        STATE.mobileMenuOpen = true;
+
+        this.navigation.classList.add('is-open');
+
+        this.toggle.setAttribute('aria-expanded', 'true');
+
+        this.toggle.setAttribute(
+            'aria-label',
+            'Close navigation menu'
+        );
+
+        Logger.info('Mobile navigation opened.');
+
+    },
+
+    close(restoreFocus = false) {
+
+        STATE.mobileMenuOpen = false;
+
+        this.navigation.classList.remove('is-open');
+
+        this.toggle.setAttribute('aria-expanded', 'false');
+
+        this.toggle.setAttribute(
+            'aria-label',
+            'Open navigation menu'
+        );
+
+        if (restoreFocus && this.breakpoint.matches) {
+
+            this.toggle.focus();
+
+        }
+
+    },
+
+    toggleMenu() {
+
+        if (STATE.mobileMenuOpen) {
+
+            this.close();
+
+        } else {
+
+            this.open();
+
+        }
+
+    },
+
+    registerEvents() {
+
+        // Hamburger button
+
+        this.toggle.addEventListener('click', () => {
+
+            this.toggleMenu();
+
+        });
+
+
+        // Close when a navigation link is selected
+
+        this.navigation.querySelectorAll('a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                if (STATE.mobileMenuOpen) {
+
+                    this.close(true);
+
+                }
+
+            });
+
+        });
+
+
+        // Close when clicking outside the header
+
+        document.addEventListener('click', event => {
+
+            if (!STATE.mobileMenuOpen) return;
+
+            if (!DOM.header.contains(event.target)) {
+
+                this.close(
+                    this.navigation.contains(document.activeElement)
+                );
+
+            }
+
+        });
+
+
+        // Escape key support
+
+        document.addEventListener('keydown', event => {
+
+            if (
+                event.key === 'Escape' &&
+                STATE.mobileMenuOpen
+            ) {
+
+                this.close(true);
+
+            }
+
+        });
+
+
+        // Reset when switching to desktop
+
+        this.breakpoint.addEventListener('change', () => {
+
+            this.close();
+
+        });
+
+    }
+
+};
 /* ==================================================
    10. GLOBAL EVENT LISTENERS
    ================================================== */
@@ -312,9 +472,11 @@ function initializeApplication() {
 
         updateCopyrightYear();
 
-        registerEventListeners();
+registerEventListeners();
 
-        STATE.initialized = true;
+MobileNavigation.initialize();
+
+STATE.initialized = true;
 
         Logger.success('Application initialized successfully.');
 
