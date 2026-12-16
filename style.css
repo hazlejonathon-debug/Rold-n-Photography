@@ -1,1 +1,359 @@
+/* ==================================================
+   ROLDÁN PHOTOGRAPHY
+   Global Stylesheet
+   Version: 1.0.0
+   ================================================== */
 
+
+/* ==================================================
+   1. GLOBAL DESIGN VARIABLES
+   ================================================== */
+
+:root {
+
+    /* Brand Colors */
+    --color-black: #080808;
+    --color-gold: #D4AF37;
+    --color-white: #FFFFFF;
+
+    /* Supporting Colors */
+    --color-charcoal: #151515;
+    --color-dark: #101010;
+    --color-gray: #A0A0A0;
+    --color-light-gray: #D9D9D9;
+    --color-gold-light: #E8C76A;
+    --color-gold-dark: #A88728;
+
+    /* Typography */
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Montserrat', Arial, sans-serif;
+
+    /* Font Sizes */
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-base: 1rem;
+    --font-lg: 1.25rem;
+    --font-xl: 1.5rem;
+    --font-2xl: 2rem;
+    --font-3xl: 3rem;
+    --font-4xl: 4rem;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 5rem;
+    --space-3xl: 8rem;
+
+    /* Layout */
+    --container-width: 1440px;
+    --container-padding: clamp(1rem, 4vw, 3rem);
+    --header-height: 90px;
+
+    /* Borders */
+    --border-gold: 1px solid var(--color-gold);
+    --border-subtle: 1px solid rgba(255, 255, 255, 0.1);
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 600ms ease;
+
+    /* Layer Management */
+    --z-header: 100;
+    --z-overlay: 200;
+    --z-modal: 300;
+    --z-notification: 400;
+}
+
+
+/* ==================================================
+   2. GLOBAL RESET
+   ================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: var(--font-base);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* ==================================================
+   3. GLOBAL TYPOGRAPHY
+   ================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+p {
+    color: var(--color-light-gray);
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-normal);
+}
+
+a:hover {
+    color: var(--color-gold);
+}
+
+ul,
+ol {
+    list-style-position: inside;
+}
+
+
+/* ==================================================
+   4. MEDIA ELEMENTS
+   ================================================== */
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+figure {
+    margin: 0;
+}
+
+
+/* ==================================================
+   5. FORM ELEMENTS
+   ================================================== */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+
+/* ==================================================
+   6. GLOBAL LAYOUT
+   ================================================== */
+
+main {
+    flex: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    padding-inline: var(--container-padding);
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: var(--space-3xl);
+}
+
+.section-dark {
+    background-color: var(--color-dark);
+}
+
+.section-charcoal {
+    background-color: var(--color-charcoal);
+}
+
+
+/* ==================================================
+   7. UTILITY CLASSES
+   ================================================== */
+
+.text-gold {
+    color: var(--color-gold);
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+.text-muted {
+    color: var(--color-gray);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.gold-divider {
+    width: 60px;
+    height: 1px;
+    margin: var(--space-md) auto;
+    background-color: var(--color-gold);
+}
+
+
+/* ==================================================
+   8. ACCESSIBILITY
+   ================================================== */
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-gold);
+    color: var(--color-black);
+    font-weight: 600;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 1rem;
+    color: var(--color-black);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 5px;
+}
+
+::selection {
+    background-color: var(--color-gold);
+    color: var(--color-black);
+}
+
+
+/* ==================================================
+   9. CUSTOM SCROLLBAR
+   ================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-gold-dark);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+}
+
+
+/* ==================================================
+   10. RESPONSIVE FOUNDATION
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --header-height: 80px;
+        --space-3xl: 6rem;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    :root {
+        --header-height: 70px;
+        --space-3xl: 4rem;
+        --space-2xl: 3rem;
+    }
+
+}
+
+
+/* ==================================================
+   11. REDUCED MOTION SUPPORT
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
