@@ -798,3 +798,14 @@ main {
     }
 
 }
+/* ==================================================
+   12.15 HEADER SCROLL EFFECTS
+   ================================================== */
+
+.site-header.is-scrolled {
+    background-color: rgba(8, 8, 8, 0.96);
+    border-bottom-color: rgba(212, 175, 55, 0.35);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
