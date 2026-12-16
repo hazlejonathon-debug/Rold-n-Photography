@@ -1738,3 +1738,197 @@ main {
     }
 
 }
+/* ==================================================
+   13.32 HERO TABLET OPTIMIZATION
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    .hero-section {
+        min-height: calc(100svh - var(--header-height));
+        padding-block: 5rem 8rem;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-background-image {
+        background-position: center center;
+    }
+
+}
+
+
+/* ==================================================
+   13.33 HERO MOBILE OPTIMIZATION
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        min-height: calc(100svh - var(--header-height));
+        padding-block: 4rem 7rem;
+    }
+
+    .hero-container {
+        padding-inline: 1.5rem;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-title {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .hero-description {
+        max-width: 90%;
+        line-height: 1.8;
+    }
+
+    .hero-background-image {
+        background-position: center center;
+    }
+
+    .hero-scroll-indicator {
+        bottom: 1.5rem;
+    }
+
+}
+
+
+/* ==================================================
+   13.34 SMALL MOBILE OPTIMIZATION
+   ================================================== */
+
+@media (max-width: 480px) {
+
+    .hero-section {
+        padding-block: 3rem 6rem;
+    }
+
+    .hero-container {
+        padding-inline: 1.25rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 8.5vw, 2.75rem);
+        line-height: 1.15;
+    }
+
+    .hero-eyebrow {
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        font-size: 0.85rem;
+    }
+
+    .hero-actions {
+        width: 100%;
+        max-width: 300px;
+        gap: 1rem;
+    }
+
+    .hero-button {
+        width: 100%;
+        min-height: 52px;
+    }
+
+    .hero-specialties {
+        margin-top: 1.75rem;
+        gap: 0.5rem;
+    }
+
+    .hero-scroll-indicator {
+        bottom: 1rem;
+    }
+
+}
+
+
+/* ==================================================
+   13.35 EXTRA SMALL MOBILE OPTIMIZATION
+   ================================================== */
+
+@media (max-width: 360px) {
+
+    .hero-container {
+        padding-inline: 1rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-eyebrow {
+        font-size: 0.5rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero-eyebrow-line {
+        width: 10px;
+    }
+
+    .hero-specialties {
+        font-size: 0.5rem;
+        letter-spacing: 0.05em;
+    }
+
+}
+
+
+/* ==================================================
+   13.36 LANDSCAPE MOBILE OPTIMIZATION
+   ================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero-section {
+        min-height: auto;
+        padding-block: 3rem 6rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .hero-eyebrow {
+        margin-bottom: 1rem;
+    }
+
+    .hero-divider {
+        margin-block: 1rem;
+    }
+
+    .hero-description {
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-specialties {
+        margin-top: 1.5rem;
+    }
+
+}
+
+
+/* ==================================================
+   13.37 TOUCH DEVICE OPTIMIZATION
+   ================================================== */
+
+@media (hover: none) {
+
+    .hero-button:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .hero-scroll-indicator:hover .hero-scroll-text {
+        letter-spacing: 0.2em;
+    }
+
+}
