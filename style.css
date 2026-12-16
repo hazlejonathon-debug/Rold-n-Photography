@@ -448,3 +448,116 @@ main {
     }
 
 }
+/* ==================================================
+   12.3 DESKTOP NAVIGATION
+   ================================================== */
+
+.primary-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.navigation-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2.5rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navigation-list li {
+    position: relative;
+}
+
+.nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-white);
+    transition: color var(--transition-normal);
+}
+
+
+/* ==================================================
+   12.4 NAVIGATION HOVER EFFECTS
+   ================================================== */
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0.25rem;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-normal);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--color-gold);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+
+/* ==================================================
+   12.5 ACTIVE NAVIGATION STATE
+   ================================================== */
+
+.nav-link.active,
+.nav-link[aria-current="location"] {
+    color: var(--color-gold);
+}
+
+.nav-link.active::after,
+.nav-link[aria-current="location"]::after {
+    transform: scaleX(1);
+}
+
+
+/* ==================================================
+   12.6 DESKTOP MENU TOGGLE VISIBILITY
+   ================================================== */
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+
+/* ==================================================
+   12.7 DESKTOP NAVIGATION RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 1200px) {
+
+    .primary-navigation {
+        gap: 1.5rem;
+    }
+
+    .navigation-list {
+        gap: 1.25rem;
+    }
+
+    .nav-link {
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+    }
+
+}
