@@ -2119,3 +2119,311 @@ main {
     }
 
 }
+/* ==================================================
+   15.4 FEATURED PHOTOGRAPHY GRID
+   ================================================== */
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+
+    width: 100%;
+}
+
+
+/* ==================================================
+   15.5 FEATURED PHOTOGRAPHY CARDS
+   ================================================== */
+
+.featured-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    min-width: 0;
+    min-height: 520px;
+
+    padding: 2rem;
+
+    background-color: var(--color-charcoal);
+
+    border: 1px solid rgba(212, 175, 55, 0.2);
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* ==================================================
+   15.6 FEATURED CARD BACKGROUND
+   ================================================== */
+
+.featured-card-image {
+    position: absolute;
+    inset: 0;
+
+    background-color: var(--color-charcoal);
+
+    background-image: radial-gradient(
+        ellipse at 50% 25%,
+        rgba(212, 175, 55, 0.12),
+        transparent 75%
+    );
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    z-index: -2;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   15.7 FEATURED CARD CINEMATIC OVERLAY
+   ================================================== */
+
+.featured-card-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(8, 8, 8, 0.05) 0%,
+        rgba(8, 8, 8, 0.15) 30%,
+        rgba(8, 8, 8, 0.75) 70%,
+        rgba(8, 8, 8, 0.98) 100%
+    );
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   15.8 FEATURED CARD CONTENT
+   ================================================== */
+
+.featured-card-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+
+    z-index: 1;
+}
+
+
+/* ==================================================
+   15.9 FEATURED CARD NUMBERING
+   ================================================== */
+
+.featured-card-number {
+    display: inline-block;
+
+    margin-bottom: 1rem;
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+
+    color: var(--color-gold);
+}
+
+.featured-card-number::after {
+    content: '';
+
+    display: inline-block;
+
+    width: 35px;
+    height: 1px;
+
+    margin-left: 12px;
+
+    vertical-align: middle;
+
+    background-color: var(--color-gold);
+}
+
+
+/* ==================================================
+   15.10 FEATURED CARD TITLE
+   ================================================== */
+
+.featured-card-title {
+    margin-bottom: 0.75rem;
+
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 500;
+    line-height: 1.15;
+
+    color: var(--color-white);
+}
+
+
+/* ==================================================
+   15.11 FEATURED CARD DESCRIPTION
+   ================================================== */
+
+.featured-card-description {
+    margin-bottom: 1.5rem;
+
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--color-light-gray);
+}
+
+
+/* ==================================================
+   15.12 FEATURED CARD LINK
+   ================================================== */
+
+.featured-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-block: 0.5rem;
+
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    color: var(--color-gold);
+}
+
+.featured-card-link > span {
+    font-size: 1.1rem;
+}
+
+.featured-card-link:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 5px;
+}
+
+
+/* ==================================================
+   15.13 FEATURED PORTFOLIO ACTION
+   ================================================== */
+
+.featured-actions {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 3.5rem;
+}
+
+.featured-portfolio-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 250px;
+    min-height: 56px;
+
+    padding: 1rem 2rem;
+
+    border: 1px solid var(--color-gold);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+
+    background-color: transparent;
+    color: var(--color-gold);
+
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.featured-portfolio-button:hover {
+    background-color: var(--color-gold);
+    color: var(--color-black);
+}
+
+.featured-portfolio-button:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 5px;
+}
+
+
+/* ==================================================
+   15.14 FEATURED GRID RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    .featured-grid {
+        gap: 1.25rem;
+    }
+
+    .featured-card {
+        min-height: 460px;
+        padding: 1.5rem;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .featured-card {
+        min-height: 440px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .featured-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .featured-card {
+        min-height: 450px;
+    }
+
+    .featured-card:last-child {
+        grid-column: auto;
+    }
+
+    .featured-actions {
+        margin-top: 2.5rem;
+    }
+
+    .featured-portfolio-button {
+        width: 100%;
+        max-width: 320px;
+        min-width: 0;
+    }
+
+}
