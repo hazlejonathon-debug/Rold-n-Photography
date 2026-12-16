@@ -1226,3 +1226,67 @@ main {
     }
 
 }
+/* ==================================================
+   13.12 HERO ALIGNMENT CORRECTIONS
+   ================================================== */
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    z-index: 2;
+    white-space: nowrap;
+}
+
+.hero-scroll-text {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    color: var(--color-gold);
+}
+
+.hero-scroll-line {
+    display: block;
+    width: 1px;
+    height: 35px;
+
+    background: linear-gradient(
+        to bottom,
+        var(--color-gold),
+        transparent
+    );
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+@media (max-width: 480px) {
+
+    .hero-actions {
+        gap: 1rem;
+    }
+
+    .hero-scroll-indicator {
+        bottom: 1rem;
+    }
+
+    .hero-scroll-line {
+        height: 20px;
+    }
+
+}
