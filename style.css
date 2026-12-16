@@ -809,3 +809,181 @@ main {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
+/* ==================================================
+   13. HOMEPAGE HERO SECTION
+   ================================================== */
+
+.hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+
+    padding-block: 6rem 8rem;
+
+    background-color: var(--color-black);
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* ==================================================
+   13.1 HERO BACKGROUND
+   ================================================== */
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-background-image {
+    position: absolute;
+    inset: 0;
+
+    background-color: var(--color-black);
+
+    background-image:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(212, 175, 55, 0.08) 0%,
+            rgba(21, 21, 21, 0.6) 40%,
+            #080808 85%
+        );
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* ==================================================
+   13.2 CINEMATIC BACKGROUND OVERLAY
+   ================================================== */
+
+.hero-background-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8, 8, 8, 0.2) 0%,
+            rgba(8, 8, 8, 0.1) 40%,
+            rgba(8, 8, 8, 0.5) 75%,
+            #080808 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   13.3 HERO CONTAINER
+   ================================================== */
+
+.hero-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    z-index: 1;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin-inline: auto;
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   13.4 HERO DECORATIVE BORDERS
+   ================================================== */
+
+.hero-section::before,
+.hero-section::after {
+    content: '';
+    position: absolute;
+
+    top: 8%;
+    bottom: 8%;
+
+    width: 1px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(212, 175, 55, 0.2),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.hero-section::before {
+    left: 4%;
+}
+
+.hero-section::after {
+    right: 4%;
+}
+
+
+/* ==================================================
+   13.5 HERO LAYOUT RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    .hero-section {
+        padding-block: 5rem 7rem;
+    }
+
+    .hero-content {
+        max-width: 850px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding-block: 4rem 6rem;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-section::before,
+    .hero-section::after {
+        display: none;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-section {
+        padding-block: 3rem 5rem;
+    }
+
+}
