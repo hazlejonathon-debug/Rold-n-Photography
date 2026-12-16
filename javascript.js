@@ -430,6 +430,64 @@ const MobileNavigation = {
 
 };
 /* ==================================================
+   9.2 HEADER SCROLL CONTROLLER
+   ================================================== */
+
+const HeaderScroll = {
+
+    threshold: 40,
+    ticking: false,
+
+    initialize() {
+
+        if (!DOM.header) {
+
+            Logger.warn('Header scroll element not found.');
+            return;
+
+        }
+
+        this.update();
+
+        window.addEventListener(
+            'scroll',
+            () => this.handleScroll(),
+            { passive: true }
+        );
+
+        Logger.success('Header scroll controller initialized.');
+
+    },
+
+    update() {
+
+        const isScrolled = window.scrollY > this.threshold;
+
+        DOM.header.classList.toggle(
+            'is-scrolled',
+            isScrolled
+        );
+
+    },
+
+    handleScroll() {
+
+        if (this.ticking) return;
+
+        this.ticking = true;
+
+        window.requestAnimationFrame(() => {
+
+            this.update();
+
+            this.ticking = false;
+
+        });
+
+    }
+
+};
+/* ==================================================
    10. GLOBAL EVENT LISTENERS
    ================================================== */
 
@@ -475,6 +533,8 @@ function initializeApplication() {
 registerEventListeners();
 
 MobileNavigation.initialize();
+
+HeaderScroll.initialize();
 
 STATE.initialized = true;
 
