@@ -1434,3 +1434,76 @@ main {
     }
 
 }
+/* ==================================================
+   13.19 HERO PHOTOGRAPHY INTEGRATION
+   ================================================== */
+
+.hero-background-image {
+    background-image:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(212, 175, 55, 0.05) 0%,
+            rgba(8, 8, 8, 0.35) 50%,
+            rgba(8, 8, 8, 0.75) 100%
+        ),
+        url('./assets/images/featured/hero-background.webp');
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    filter: brightness(0.85);
+}
+
+
+/* ==================================================
+   13.20 HERO PHOTOGRAPHY OVERLAY
+   ================================================== */
+
+.hero-background-overlay {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8, 8, 8, 0.45) 0%,
+            rgba(8, 8, 8, 0.35) 35%,
+            rgba(8, 8, 8, 0.55) 70%,
+            #080808 100%
+        );
+}
+
+
+/* ==================================================
+   13.21 HERO TEXT CONTRAST
+   ================================================== */
+
+.hero-title {
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.65);
+}
+
+.hero-description {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+
+/* ==================================================
+   13.22 MOBILE PHOTOGRAPHY ADJUSTMENTS
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .hero-background-image {
+        background-position: center center;
+    }
+
+    .hero-background-overlay {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(8, 8, 8, 0.55) 0%,
+                rgba(8, 8, 8, 0.45) 40%,
+                rgba(8, 8, 8, 0.65) 75%,
+                #080808 100%
+            );
+    }
+
+}
