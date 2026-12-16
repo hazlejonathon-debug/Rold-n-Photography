@@ -1446,7 +1446,7 @@ main {
             rgba(8, 8, 8, 0.35) 50%,
             rgba(8, 8, 8, 0.75) 100%
         ),
-        url('./assets/images/featured/hero-background.webp');
+        url('./assets/images/featured/hero-background.png');
 
     background-position: center center;
     background-size: cover;
