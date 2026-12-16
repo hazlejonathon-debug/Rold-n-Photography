@@ -1596,3 +1596,145 @@ main {
     }
 
 }
+/* ==================================================
+   13.27 HERO SCROLL INDICATOR
+   ================================================== */
+
+.hero-scroll-indicator {
+    gap: 14px;
+
+    padding: 8px;
+
+    text-decoration: none;
+
+    animation: heroScrollReveal 1s ease-out 1.2s both;
+}
+
+.hero-scroll-text {
+    transition:
+        color var(--transition-normal),
+        letter-spacing var(--transition-normal);
+}
+
+.hero-scroll-indicator:hover .hero-scroll-text {
+    color: var(--color-gold-light);
+    letter-spacing: 0.3em;
+}
+
+.hero-scroll-indicator:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 5px;
+}
+
+
+/* ==================================================
+   13.28 ANIMATED SCROLL LINE
+   ================================================== */
+
+.hero-scroll-line {
+    position: relative;
+    overflow: hidden;
+
+    background: rgba(212, 175, 55, 0.2);
+}
+
+.hero-scroll-line::after {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 50%;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--color-gold-light),
+        transparent
+    );
+
+    animation: heroScrollFlow 2s ease-in-out infinite;
+}
+
+
+/* ==================================================
+   13.29 SCROLL INDICATOR KEYFRAMES
+   ================================================== */
+
+@keyframes heroScrollReveal {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes heroScrollFlow {
+
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(200%);
+    }
+
+}
+
+
+/* ==================================================
+   13.30 SCROLL INDICATOR RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .hero-scroll-indicator {
+        gap: 10px;
+    }
+
+    .hero-scroll-text {
+        font-size: 0.6rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-scroll-indicator {
+        gap: 8px;
+    }
+
+    .hero-scroll-text {
+        font-size: 0.55rem;
+    }
+
+}
+
+
+/* ==================================================
+   13.31 SCROLL INDICATOR ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-scroll-indicator {
+        animation: none;
+        opacity: 1;
+    }
+
+    .hero-scroll-line::after {
+        animation: none;
+        top: 25%;
+    }
+
+    .hero-scroll-text {
+        transition: none;
+    }
+
+}
