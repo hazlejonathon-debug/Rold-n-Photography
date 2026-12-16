@@ -357,3 +357,94 @@ main {
     }
 
 }
+/* ==================================================
+   12. WEBSITE HEADER
+   ================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    min-height: var(--header-height);
+    background-color: var(--color-black);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    z-index: var(--z-header);
+    transition:
+        background-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+    gap: var(--space-lg);
+}
+
+
+/* ==================================================
+   12.1 BRAND IDENTITY
+   ================================================== */
+
+.brand-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    user-select: none;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.15em;
+    color: var(--color-gold);
+    transition: color var(--transition-normal);
+}
+
+.brand-subtitle {
+    margin-top: 0.45rem;
+    font-family: var(--font-body);
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.35em;
+    color: var(--color-white);
+    transition: color var(--transition-normal);
+}
+
+.brand-logo:hover .brand-name {
+    color: var(--color-gold-light);
+}
+
+.brand-logo:hover .brand-subtitle {
+    color: var(--color-gold);
+}
+
+
+/* ==================================================
+   12.2 BRAND RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    .header-container {
+        gap: var(--space-sm);
+    }
+
+    .brand-name {
+        font-size: 1.85rem;
+        letter-spacing: 0.12em;
+    }
+
+    .brand-subtitle {
+        font-size: 0.55rem;
+        letter-spacing: 0.28em;
+    }
+
+}
