@@ -2427,3 +2427,77 @@ main {
     }
 
 }
+/* ==================================================
+   15.15 FEATURED PHOTOGRAPHY IMAGE CONFIGURATION
+   ================================================== */
+
+.featured-portrait {
+    --featured-image: radial-gradient(
+        ellipse at 50% 25%,
+        #40362a,
+        #151515 80%
+    );
+}
+
+.featured-boudoir {
+    --featured-image: radial-gradient(
+        ellipse at 50% 25%,
+        #35272c,
+        #151515 80%
+    );
+}
+
+.featured-monochrome {
+    --featured-image: radial-gradient(
+        ellipse at 50% 25%,
+        #404040,
+        #101010 80%
+    );
+}
+
+
+/* ==================================================
+   15.16 FEATURED PHOTOGRAPHY BACKGROUNDS
+   ================================================== */
+
+.featured-card-image {
+    background-image: var(--featured-image);
+
+    background-position: center 35%;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    filter: brightness(0.9);
+}
+
+
+/* ==================================================
+   15.17 INDIVIDUAL PHOTOGRAPHY ADJUSTMENTS
+   ================================================== */
+
+.featured-portrait .featured-card-image {
+    background-position: center 30%;
+}
+
+.featured-boudoir .featured-card-image {
+    background-position: center 35%;
+}
+
+.featured-monochrome .featured-card-image {
+    background-position: center center;
+
+    filter: grayscale(100%) brightness(0.9);
+}
+
+
+/* ==================================================
+   15.18 FEATURED PHOTOGRAPHY TEXT CONTRAST
+   ================================================== */
+
+.featured-card-title {
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+}
+
+.featured-card-description {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
