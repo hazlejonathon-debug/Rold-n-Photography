@@ -987,3 +987,242 @@ main {
     }
 
 }
+/* ==================================================
+   13.6 HERO LOCATION EYEBROW
+   ================================================== */
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--color-gold);
+}
+
+.hero-eyebrow-line {
+    display: block;
+    width: 40px;
+    height: 1px;
+    flex-shrink: 0;
+
+    background-color: var(--color-gold);
+    opacity: 0.6;
+}
+
+
+/* ==================================================
+   13.7 HERO PRIMARY HEADING
+   ================================================== */
+
+.hero-title {
+    max-width: 1000px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+
+    color: var(--color-white);
+
+    text-wrap: balance;
+}
+
+.hero-title-accent {
+    display: block;
+
+    margin-block: 0.15em;
+
+    font-style: italic;
+    font-weight: 500;
+
+    color: var(--color-gold);
+}
+
+
+/* ==================================================
+   13.8 HERO DECORATIVE DIVIDER
+   ================================================== */
+
+.hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-block: 2rem;
+}
+
+.hero-divider > span:not(.hero-divider-diamond) {
+    display: block;
+
+    width: 60px;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--color-gold)
+    );
+}
+
+.hero-divider > span:last-child {
+    transform: rotate(180deg);
+}
+
+.hero-divider-diamond {
+    display: block;
+
+    width: 7px;
+    height: 7px;
+
+    background-color: var(--color-gold);
+
+    transform: rotate(45deg);
+}
+
+
+/* ==================================================
+   13.9 HERO DESCRIPTION
+   ================================================== */
+
+.hero-description {
+    max-width: 650px;
+
+    margin-inline: auto;
+    margin-bottom: 2.5rem;
+
+    font-family: var(--font-body);
+    font-size: clamp(0.875rem, 1.2vw, 1.05rem);
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.025em;
+
+    color: var(--color-light-gray);
+
+    text-wrap: pretty;
+}
+
+
+/* ==================================================
+   13.10 PHOTOGRAPHY SPECIALTIES
+   ================================================== */
+
+.hero-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    margin-top: 3rem;
+
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    color: var(--color-gray);
+}
+
+.hero-specialty-separator {
+    display: block;
+
+    width: 4px;
+    height: 4px;
+
+    background-color: var(--color-gold);
+
+    transform: rotate(45deg);
+}
+
+
+/* ==================================================
+   13.11 HERO TYPOGRAPHY RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 1024px) {
+
+    .hero-title {
+        font-size: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .hero-description {
+        max-width: 580px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .hero-eyebrow {
+        gap: 0.75rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.15em;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow-line {
+        width: 25px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 7vw, 3.5rem);
+        line-height: 1.15;
+    }
+
+    .hero-divider {
+        margin-block: 1.5rem;
+    }
+
+    .hero-description {
+        max-width: 500px;
+        font-size: 0.875rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-specialties {
+        gap: 0.75rem;
+        margin-top: 2rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-title {
+        font-size: clamp(2rem, 8.5vw, 2.75rem);
+    }
+
+    .hero-eyebrow {
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+    }
+
+    .hero-eyebrow-line {
+        width: 15px;
+    }
+
+    .hero-divider > span:not(.hero-divider-diamond) {
+        width: 40px;
+    }
+
+    .hero-specialties {
+        gap: 0.5rem;
+        font-size: 0.55rem;
+        letter-spacing: 0.08em;
+    }
+
+}
