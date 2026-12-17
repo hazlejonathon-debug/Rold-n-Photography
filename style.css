@@ -2583,3 +2583,40 @@ main {
     }
 
 }
+/* ==================================================
+   CLIENT REQUESTED HERO TYPOGRAPHY
+   ================================================== */
+
+.hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.hero-title-accent {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    letter-spacing: inherit;
+}
+
+@media (max-width: 768px) {
+
+    .hero-title {
+        font-size: clamp(1.5rem, 5vw, 2.75rem);
+        letter-spacing: 0.05em;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero-title {
+        font-size: clamp(1.25rem, 5.5vw, 2rem);
+        letter-spacing: 0.04em;
+    }
+
+}
