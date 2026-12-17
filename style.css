@@ -2501,3 +2501,85 @@ main {
 .featured-card-description {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
+/* ==================================================
+   LUXURY METALLIC GOLD HERO TYPOGRAPHY
+   ================================================== */
+
+.hero-title,
+.hero-title-accent {
+
+    color: var(--color-gold);
+
+    background-image: linear-gradient(
+        110deg,
+        #8A651C 0%,
+        #BF953F 15%,
+        #D4AF37 30%,
+        #F5E3A1 40%,
+        #FFF4CC 48%,
+        #FFFFFF 50%,
+        #FFF4CC 52%,
+        #F5E3A1 60%,
+        #D4AF37 70%,
+        #BF953F 85%,
+        #8A651C 100%
+    );
+
+    background-size: 300% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: none;
+
+    filter: drop-shadow(
+        0 0 12px rgba(212, 175, 55, 0.15)
+    );
+
+}
+
+
+/* ==================================================
+   METALLIC GOLD GLIMMER ANIMATION
+   ================================================== */
+
+@keyframes metallicGoldGlimmer {
+
+    0% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+.hero-title {
+    animation:
+        heroFadeUp 0.9s ease-out 0.3s both,
+        metallicGoldGlimmer 6s linear infinite;
+}
+
+.hero-title-accent {
+    animation: metallicGoldGlimmer 6s linear infinite;
+}
+
+
+/* ==================================================
+   REDUCED MOTION ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-title,
+    .hero-title-accent {
+        animation: none;
+        background-position: 50% 50%;
+        opacity: 1;
+        transform: none;
+    }
+
+}
